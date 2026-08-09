@@ -4,7 +4,7 @@ const taskRoutes = require("./routes/taskRoutes");
 
 const app = express();
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Parse JSON request bodies
 app.use(express.json());
@@ -30,6 +30,6 @@ app.use((req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`TaskFlow API running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`TaskFlow API running on port ${PORT}`);
 });
