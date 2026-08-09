@@ -1,11 +1,12 @@
 const express = require("express");
-
 const router = express.Router();
 
 const {
-  getAllTasks,
-  getTaskById,
-  createTask
+    getAllTasks,
+    getTaskById,
+    createTask,
+    updateTask,
+    deleteTask
 } = require("../controllers/taskController");
 
 const validateTask = require("../middleware/validation");
@@ -18,5 +19,11 @@ router.get("/:id", getTaskById);
 
 // POST create task
 router.post("/", validateTask, createTask);
+
+// PUT update task
+router.put("/:id", updateTask);
+
+// DELETE task
+router.delete("/:id", deleteTask);
 
 module.exports = router;
